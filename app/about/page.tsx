@@ -3,7 +3,7 @@ import Link from "next/link";
 export const metadata = {
   title: "About | Ventura",
   description:
-    "Ventura delivers EU AI Act compliance through automated source code analysis. Helping organizations address regulatory requirements systematically.",
+    "Ventura is building source code analysis for the EU AI Act, to help organizations see which duties may apply and what evidence they need.",
 };
 
 export default function AboutPage() {
@@ -16,25 +16,22 @@ export default function AboutPage() {
           </h1>
           <div className="prose prose-lg max-w-none">
             <p className="text-xl text-[#64748b] leading-relaxed mb-6">
-              Ventura delivers EU AI Act compliance through automated source
-              code analysis. Founded in 2026, we help organizations
-              systematically address regulatory requirements while maintaining
-              development velocity.
+              Ventura is building source code analysis for the EU AI Act.
+              Founded in 2026, we want to help organizations see which duties
+              may apply to their AI systems, and what evidence they need.
             </p>
             <p className="text-lg text-[#64748b] leading-relaxed mb-6">
-              Our proprietary technology identifies compliance gaps at the
-              source code level, enabling organizations to address EU AI Act
-              requirements systematically and efficiently. We combine
-              regulatory expertise with technical analysis to reduce compliance
-              timelines and deliver actionable insights.
+              The scanner is in development. It is designed to point to the
+              file, the line and the article behind each finding, so that
+              developers and legal teams can review the same record. It
+              supports legal review and does not replace it.
             </p>
             <p className="text-lg text-[#64748b] leading-relaxed">
               Organizations deploying artificial intelligence systems face
               unprecedented regulatory complexity. The European Union&apos;s
               Artificial Intelligence Act introduces comprehensive requirements
               for high-risk AI systems across employment, financial services,
-              healthcare, and critical infrastructure sectors. Ventura applies
-              source code analysis to identify regulatory gaps systematically.
+              healthcare, and critical infrastructure sectors.
             </p>
           </div>
         </div>

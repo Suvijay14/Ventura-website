@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Integrations | Ventura",
   description:
-    "Ventura integrates with GitHub, GitLab, VS Code, Slack, Jenkins, and more. EU AI Act compliance fits into your existing developer workflow.",
+    "Planned Ventura integrations, including GitHub, GitLab, VS Code, Slack and Jenkins.",
 };
 
 export default function IntegrationsLayout({

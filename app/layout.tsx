@@ -21,7 +21,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Ventura | EU AI Act Compliance Advisory",
   description:
-    "Regulatory compliance advisory for artificial intelligence systems. Proprietary technology identifies compliance gaps at the source code level.",
+    "EU AI Act guidance for teams that build and use AI. Ventura is building source code analysis that shows which duties may apply.",
   keywords: "EU AI Act, compliance, regulatory advisory, AI systems",
 };
 

@@ -65,12 +65,6 @@ function IntegrationCard({ integration }: { integration: Integration }) {
         ))}
       </ul>
 
-      <a
-        href={integration.docsHref}
-        className="text-[#0f172a] text-sm font-medium hover:underline"
-      >
-        View documentation →
-      </a>
     </div>
   );
 }
@@ -103,19 +97,16 @@ export default function IntegrationsPage() {
       <section className="pt-32 pb-20 bg-white">
         <div className="max-w-[800px] mx-auto px-8 lg:px-20 text-center">
           <h2 className="text-2xl font-light text-[#0f172a] mb-4">
-            CLI — Works Everywhere
+            Command Line Tool: In Development
           </h2>
           <p className="text-[#64748b] mb-6">
-            The Ventura CLI runs in any environment. No integration required.
+            There is nothing to install yet. We will publish the install command here when the first version is released.
           </p>
-          <pre className="bg-[#0f172a] text-[#e2e8f0] px-6 py-4 rounded-lg text-left overflow-x-auto text-sm font-mono">
-            npm install -g @ventura/cli
-          </pre>
           <Link
             href="/demo"
             className="inline-block mt-6 px-8 py-4 bg-[#0f172a] text-white text-[15px] font-medium rounded hover:bg-[#1e293b] transition-colors"
           >
-            Try the Demo
+            Try the Sample Demo
           </Link>
         </div>
       </section>
@@ -124,14 +115,14 @@ export default function IntegrationsPage() {
       <section className="pt-16 pb-16 bg-white">
         <div className="max-w-[900px] mx-auto px-8 lg:px-20 text-center">
           <p className="text-[11px] uppercase tracking-[0.15em] font-semibold text-[#64748b] mb-4">
-            Interoperable
+            Planned Integrations
           </p>
           <h1 className="text-[48px] sm:text-[56px] font-light leading-[1.2] text-[#0f172a] mb-6">
-            Works with Your Stack
+            Built to Fit Your Stack
           </h1>
           <p className="text-xl text-[#64748b] mb-12">
-            EU AI Act compliance fits into existing developer workflows—not
-            separate processes. Add-on via API or plug-in.
+            None of these are available yet. They show where we plan to connect
+            EU AI Act checks to the tools you already use.
           </p>
 
           {/* Orbital Visualization */}
@@ -162,7 +153,7 @@ export default function IntegrationsPage() {
             })}
           </div>
           <p className="text-sm text-[#94a3b8]">
-            GitHub, GitLab, VS Code, Slack, Teams, SSO, and more
+            Planned: GitHub, GitLab, VS Code, Slack, Teams, SSO, and more
           </p>
         </div>
       </section>

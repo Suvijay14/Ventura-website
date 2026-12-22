@@ -56,7 +56,7 @@ export const industries: Industry[] = [
   {
     id: 'healthcare',
     name: 'Healthcare & Medical Devices',
-    annexReference: 'Annex III, Point 2(b)',
+    annexReference: 'Article 6(1) and Annex I (medical devices)',
     description: 'AI systems intended for medical diagnosis, treatment recommendations, and health outcome prediction.',
     useCases: [
       'Medical imaging diagnosis assistance',
@@ -98,7 +98,7 @@ export const industries: Industry[] = [
   {
     id: 'critical-infrastructure',
     name: 'Critical Infrastructure',
-    annexReference: 'Annex III, Point 2(a)',
+    annexReference: 'Annex III, Point 2',
     description: 'AI systems used as safety components in critical infrastructure management including water, gas, electricity, and transportation.',
     useCases: [
       'Power grid optimization and control',
@@ -119,7 +119,7 @@ export const industries: Industry[] = [
   {
     id: 'law-enforcement',
     name: 'Law Enforcement & Border Control',
-    annexReference: 'Annex III, Point 6',
+    annexReference: 'Annex III, Points 6, 7 and 8',
     description: 'AI systems for law enforcement, migration control, and justice administration.',
     useCases: [
       'Predictive policing algorithms',

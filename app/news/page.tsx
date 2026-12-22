@@ -2,56 +2,56 @@ import Link from "next/link";
 
 const updates = [
   {
-    id: "ai-day-2026",
-    category: "Announcement",
-    title: "Ventura Launches at AI Day 2026",
-    date: "March 3, 2026",
+    id: "new-prohibitions-december-2026",
+    category: "Regulatory",
+    title: "Two New Prohibited Practices",
+    date: "2 December 2026",
     excerpt:
-      "Introducing automated EU AI Act compliance for developers. Ventura brings source code analysis, risk classification, and continuous monitoring to your development workflow.",
-    href: "/news/ai-day-2026",
+      "AI systems that create non-consensual intimate imagery or child sexual abuse material are now covered by the Article 5 ban.",
+    href: "/news/new-prohibitions-december-2026",
   },
   {
-    id: "prohibited-deadline",
+    id: "transparency-august-2026",
     category: "Regulatory",
-    title: "Prohibited Practices Deadline: February 2025",
-    date: "February 2, 2025",
+    title: "Transparency Duties Apply",
+    date: "2 August 2026",
     excerpt:
-      "The EU AI Act's provisions on prohibited AI practices came into force. Systems using subliminal techniques, exploitation of vulnerabilities, or social scoring must be discontinued.",
-    href: "/news/prohibited-deadline",
+      "Article 50 disclosure duties are now in force, including telling people when they are dealing with an AI system.",
+    href: "/news/transparency-august-2026",
+  },
+  {
+    id: "high-risk-december-2027",
+    category: "Regulatory",
+    title: "High-Risk Deadlines Moved to December 2027",
+    date: "24 July 2026",
+    excerpt:
+      "The Digital Omnibus on AI moved the Annex III high-risk duties from 2 August 2026 to 2 December 2027.",
+    href: "/news/high-risk-december-2027",
   },
   {
     id: "gpai-august-2025",
     category: "Regulatory",
     title: "GPAI Requirements: August 2025",
-    date: "August 1, 2025",
+    date: "2 August 2025",
     excerpt:
-      "General Purpose AI systems face new obligations. Providers of GPAI models with systemic risk must comply with model evaluation, adversarial testing, and incident reporting.",
+      "Providers of general-purpose AI models face new obligations. Models with systemic risk must also carry out model evaluation, adversarial testing, and incident reporting.",
     href: "/news/gpai-august-2025",
   },
   {
-    id: "high-risk-august-2026",
+    id: "prohibited-deadline",
     category: "Regulatory",
-    title: "High-Risk AI Requirements: August 2026",
-    date: "August 2, 2026",
+    title: "Prohibited Practices Deadline: February 2025",
+    date: "2 February 2025",
     excerpt:
-      "Full applicability of high-risk AI system requirements. Conformity assessments, technical documentation, and post-market monitoring become mandatory for Annex III systems.",
-    href: "/news/high-risk-august-2026",
-  },
-  {
-    id: "product-update-march",
-    category: "Product",
-    title: "Ventura CLI 1.0 Release",
-    date: "March 1, 2026",
-    excerpt:
-      "First stable release of the Ventura CLI. Scan local repositories, integrate with CI/CD, and get actionable compliance reports directly from your terminal.",
-    href: "/news/cli-1.0",
+      "The EU AI Act's provisions on prohibited AI practices came into force. Systems using subliminal techniques, exploitation of vulnerabilities, or social scoring must be discontinued.",
+    href: "/news/prohibited-deadline",
   },
 ];
 
 export const metadata = {
   title: "News & Updates | Ventura",
   description:
-    "Regulatory updates, AI Act implementation timeline, and Ventura product announcements.",
+    "Regulatory updates and the EU AI Act implementation timeline.",
 };
 
 export default function NewsPage() {
@@ -63,10 +63,10 @@ export default function NewsPage() {
             News & Updates
           </p>
           <h1 className="text-[48px] sm:text-[56px] font-light leading-[1.2] text-[#0f172a] mb-6">
-            Regulatory & Product Timeline
+            EU AI Act Timeline
           </h1>
           <p className="text-xl text-[#64748b]">
-            AI Act developments and Ventura updates
+            Key dates and changes to the regulation
           </p>
         </div>
       </section>
@@ -96,28 +96,6 @@ export default function NewsPage() {
                 </div>
               </Link>
             ))}
-          </div>
-
-          <div className="mt-16 p-6 bg-white border border-[#e2e8f0] rounded-lg">
-            <h3 className="text-lg font-medium text-[#0f172a] mb-2">
-              Subscribe to Updates
-            </h3>
-            <p className="text-sm text-[#64748b] mb-4">
-              Get regulatory and product updates delivered to your inbox.
-            </p>
-            <form className="flex gap-2 max-w-md">
-              <input
-                type="email"
-                placeholder="you@company.com"
-                className="flex-1 px-4 py-2.5 border border-[#e2e8f0] rounded text-[#0f172a] placeholder:text-[#94a3b8] focus:outline-none focus:ring-2 focus:ring-[#0f172a]/20"
-              />
-              <button
-                type="submit"
-                className="px-6 py-2.5 bg-[#0f172a] text-white text-sm font-medium rounded hover:bg-[#1e293b] transition-colors"
-              >
-                Subscribe
-              </button>
-            </form>
           </div>
         </div>
       </section>

@@ -14,7 +14,7 @@ export const capabilities: Capability[] = [
     id: 'data-governance',
     article: 'Article 10(2)(f)',
     title: 'Data Governance & Bias Prevention',
-    description: 'Automated identification of protected characteristics and bias patterns in training datasets. Ensures compliance with EU AI Act requirements for data quality and representativeness.',
+    description: 'Finding protected characteristics in training code and checking whether the data was examined for bias, as Article 10 asks.',
     features: [
       'Protected characteristic identification in code and data',
       'Bias assessment in feature selection',
@@ -27,7 +27,7 @@ export const capabilities: Capability[] = [
     id: 'human-oversight',
     article: 'Article 14',
     title: 'Human Oversight Mechanisms',
-    description: 'Validation of human oversight implementation including decision review requirements, override mechanisms, and explainability features.',
+    description: 'Checking how human oversight is implemented, including decision review requirements, override mechanisms, and explainability features.',
     features: [
       'Human-in-the-loop pattern detection',
       'Override mechanism validation',
@@ -40,7 +40,7 @@ export const capabilities: Capability[] = [
     id: 'technical-documentation',
     article: 'Article 11, Annex IV',
     title: 'Technical Documentation',
-    description: 'Comprehensive technical documentation generation covering system architecture, development methodology, and performance metrics.',
+    description: 'Help with drafting technical documentation covering system architecture, development methodology, and performance metrics.',
     features: [
       'Automated system architecture documentation',
       'Development methodology tracking',
@@ -53,7 +53,7 @@ export const capabilities: Capability[] = [
     id: 'risk-management',
     article: 'Article 9',
     title: 'Risk Management',
-    description: 'Continuous risk identification, assessment, and mitigation throughout the AI system lifecycle.',
+    description: 'Tracking risk identification, assessment, and mitigation throughout the AI system lifecycle.',
     features: [
       'Automated risk identification in code',
       'Risk severity classification',
@@ -66,7 +66,7 @@ export const capabilities: Capability[] = [
     id: 'logging-record-keeping',
     article: 'Article 12',
     title: 'Logging & Record-Keeping',
-    description: 'Automated logging infrastructure validation ensuring traceability and audit trail requirements are met.',
+    description: 'Checking whether events are logged in a way that supports traceability and an audit trail.',
     features: [
       'Automatic event logging verification',
       'Traceability requirement checks',
@@ -79,7 +79,7 @@ export const capabilities: Capability[] = [
     id: 'transparency',
     article: 'Article 13',
     title: 'Transparency & Disclosure',
-    description: 'Ensures AI systems provide clear instructions, system characteristics, and performance level disclosures.',
+    description: 'Checking whether AI systems come with clear instructions, system characteristics, and performance level disclosures.',
     features: [
       'User instruction completeness check',
       'System capability disclosure validation',
@@ -92,7 +92,7 @@ export const capabilities: Capability[] = [
     id: 'accuracy-robustness',
     article: 'Article 15',
     title: 'Accuracy, Robustness & Cybersecurity',
-    description: 'Technical validation of accuracy metrics, resilience testing, and security measures implementation.',
+    description: 'Checking for accuracy metrics, resilience testing, and security measures.',
     features: [
       'Accuracy metric definition validation',
       'Resilience testing verification',
@@ -105,7 +105,7 @@ export const capabilities: Capability[] = [
     id: 'quality-management',
     article: 'Article 17',
     title: 'Quality Management System',
-    description: 'Overall quality management system compliance including testing procedures, post-market monitoring, and documentation standards.',
+    description: 'Tracking the parts of a quality management system, including testing procedures, post-market monitoring, and documentation standards.',
     features: [
       'Compliance strategy documentation',
       'Testing procedure validation',

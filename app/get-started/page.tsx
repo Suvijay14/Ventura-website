@@ -58,7 +58,7 @@ export default function GetStartedPage() {
             <Link href="/demo" className="text-[#0f172a] hover:underline">
               interactive demo
             </Link>{" "}
-            to see how Ventura identifies violations in source code.
+            to see how findings in source code could look.
           </p>
         </div>
       </section>

@@ -3,9 +3,8 @@
 import { useAssessment } from "../AssessmentContext";
 import {
   calculateComplianceScore,
-  getCriticalGaps,
-  getHighPriorityGaps,
-  getDaysUntilDeadline,
+  getDeadline,
+  getDaysUntil,
   getArticleGaps,
 } from "../utils/reportLogic";
 
@@ -13,10 +12,13 @@ export default function StepFive() {
   const { answers, riskLevel, reset } = useAssessment();
 
   const complianceScore = calculateComplianceScore(answers);
-  const criticalGaps = getCriticalGaps(answers);
-  const highPriorityGaps = getHighPriorityGaps(answers);
-  const daysUntil = getDaysUntilDeadline();
+  const deadline = getDeadline(riskLevel);
   const articleGaps = getArticleGaps(answers);
+  const areasUnderHalf = articleGaps.filter((gap) => gap.pct < 50).length;
+  const uncheckedItems = articleGaps.reduce(
+    (sum, gap) => sum + gap.total - gap.completed,
+    0
+  );
 
   const handlePrint = () => {
     window.print();
@@ -76,15 +78,20 @@ export default function StepFive() {
               </p>
               <p />
               <p className="font-sans font-medium text-[#0f172a]">
-                COMPLIANCE STATUS:
+                SELF-REPORTED STATUS:
               </p>
-              <p>Overall Compliance: {complianceScore}%</p>
-              <p>Critical Issues: {criticalGaps}</p>
-              <p>High Priority: {highPriorityGaps}</p>
+              <p>Checklist completed: {complianceScore}%</p>
+              <p>
+                Areas under 50%: {areasUnderHalf} of {articleGaps.length}
+              </p>
+              <p>Items not checked: {uncheckedItems}</p>
+              <p>Based only on your answers. This is not legal advice.</p>
               <p />
               <p className="font-sans font-medium text-[#0f172a]">DEADLINE:</p>
-              <p>Full compliance required by: 2 August 2026</p>
-              <p>Time remaining: {daysUntil} days</p>
+              <p>{deadline.label}</p>
+              {deadline.date && (
+                <p>Time remaining: {getDaysUntil(deadline.date)} days</p>
+              )}
               <p />
               <p className="font-sans font-medium text-[#0f172a]">
                 RECOMMENDATION:
@@ -132,23 +139,23 @@ export default function StepFive() {
           {riskLevel === "high-risk" && (
             <section className="bg-white border border-[#e2e8f0] rounded p-8 print:break-inside-avoid">
               <h2 className="text-[11px] uppercase tracking-[0.15em] font-semibold text-[#64748b] mb-4">
-                Automated Code Analysis Preview
+                What to Check in Your Code
               </h2>
               <p className="text-[15px] text-[#475569] leading-relaxed mb-6">
-                Based on your assessment, Ventura&apos;s automated code scanner
-                will likely detect violations in your codebase. Common issues:
+                Your answers do not show what is in your code. These are common
+                things to look for in high-risk systems:
               </p>
               <ul className="space-y-2 text-[15px] text-[#475569]">
-                <li>• Protected characteristics in features (Article 10)</li>
+                <li>• Sensitive features used without a bias check (Article 10)</li>
                 <li>• Missing human oversight (Article 14)</li>
                 <li>• No data validation (Article 10)</li>
                 <li>• Missing logging (Article 12)</li>
               </ul>
               <a
-                href="/#contact"
+                href="/demo"
                 className="inline-block mt-6 px-6 py-3 bg-[#0f172a] text-white text-[15px] font-medium hover:bg-[#1e293b] transition-colors"
               >
-                Start Automated Code Scan
+                See the Sample Demo
               </a>
             </section>
           )}
@@ -157,7 +164,7 @@ export default function StepFive() {
           {riskLevel === "high-risk" && complianceScore < 80 && (
             <section className="bg-white border border-[#e2e8f0] rounded p-8 print:break-inside-avoid">
               <h2 className="text-[11px] uppercase tracking-[0.15em] font-semibold text-[#64748b] mb-6">
-                90-Day Compliance Roadmap
+                Example 90-Day Plan
               </h2>
               <div className="space-y-6 text-[15px] text-[#475569]">
                 <div>
@@ -184,10 +191,6 @@ export default function StepFive() {
                     Quality management, conformity assessment
                   </p>
                 </div>
-                <p className="text-sm text-[#64748b] pt-4">
-                  Total estimated effort: 420-540 hours. Recommended team: 3-4
-                  people.
-                </p>
               </div>
             </section>
           )}
@@ -199,21 +202,21 @@ export default function StepFive() {
             </h2>
             <div className="space-y-4">
               <a
-                href="/#contact"
+                href="/get-started"
                 className="block p-4 bg-white/10 rounded hover:bg-white/20 transition-colors"
               >
                 <p className="font-medium">Schedule Compliance Consultation</p>
                 <p className="text-sm text-[#94a3b8] mt-1">
-                  Free 30-minute consultation with our specialists
+                  Talk through your results with us
                 </p>
               </a>
               <a
-                href="/#contact"
+                href="/demo#request"
                 className="block p-4 bg-white/10 rounded hover:bg-white/20 transition-colors"
               >
-                <p className="font-medium">Start Free Code Scan</p>
+                <p className="font-medium">Join the Scanner Pilot</p>
                 <p className="text-sm text-[#94a3b8] mt-1">
-                  Line-by-line analysis with specific fixes
+                  The code scanner is in development. Leave your details to hear about the pilot
                 </p>
               </a>
               <p className="text-sm text-[#94a3b8] pt-4">

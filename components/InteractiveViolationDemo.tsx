@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback, useMemo } from "react";
+import Link from "next/link";
 
 export interface Violation {
   id: string;
@@ -55,14 +56,13 @@ const VIOLATION_DEFINITIONS: Violation[] = [
   {
     id: "v1",
     line: 9,
-    severity: "CRITICAL",
+    severity: "WARNING",
     article: "Article 10(2)(f)",
     articleFull: "Article 10(2)(f)",
-    title: "Protected characteristics detected",
+    title: "Sensitive features found",
     description:
-      "Using 'gender' and 'race' as model features creates discriminatory outcomes.",
+      "The model uses 'age', 'gender' and 'race'. Article 10 does not ban them, but it asks for the data to be examined for possible bias. Removing them does not prove the model is fair, because other columns can stand in for them.",
     suggestedFix: "features = ['education', 'experience']",
-    riskLevel: "€20M fine",
     checkFixed: (code) => {
       const featuresLine = code.match(/features\s*=\s*\[([^\]]+)\]/);
       if (!featuresLine) return false;
@@ -77,12 +77,12 @@ const VIOLATION_DEFINITIONS: Violation[] = [
   {
     id: "v2",
     line: 14,
-    severity: "CRITICAL",
+    severity: "WARNING",
     article: "Article 10(3)",
     articleFull: "Article 10(3)",
-    title: "No data quality validation",
+    title: "No bias or data quality check found",
     description:
-      "Training data loaded without bias checks or validation.",
+      "Training data is used without a visible check for completeness or bias.",
     suggestedFix: `validate_completeness(df)
 check_bias(df, features)`,
     checkFixed: (code) =>
@@ -90,32 +90,6 @@ check_bias(df, features)`,
   },
 ];
 
-const CONSULTANTS = [
-  {
-    id: "maria",
-    name: "Maria Chen",
-    role: "Lead Compliance Advisor",
-    expertise: "Data governance & bias prevention",
-    photo: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&h=200&fit=crop",
-    bookingUrl: "https://calendly.com/ventura/maria",
-  },
-  {
-    id: "james",
-    name: "James Okonkwo",
-    role: "Senior AI Compliance Specialist",
-    expertise: "Technical documentation & risk assessment",
-    photo: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop",
-    bookingUrl: "https://calendly.com/ventura/james",
-  },
-  {
-    id: "sophie",
-    name: "Sophie Laurent",
-    role: "EU Regulatory Expert",
-    expertise: "AI Act implementation & audits",
-    photo: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&h=200&fit=crop",
-    bookingUrl: "https://calendly.com/ventura/sophie",
-  },
-];
 
 function ViolationsSummary({
   count,
@@ -142,10 +116,10 @@ function ViolationsSummary({
         </svg>
         <div className="flex-1">
           <h2 className="text-[20px] font-semibold text-[#111827]">
-            {count} Critical Violation{count !== 1 ? "s" : ""}
+            {count} Finding{count !== 1 ? "s" : ""} to Review
           </h2>
           <p className="text-sm text-[#6B7280] mt-1">
-            Fix the issues in the code to achieve compliance
+            Edit the sample code, or apply the suggested changes
           </p>
           <button
             type="button"
@@ -185,10 +159,10 @@ function SuccessBanner({ onReset }: { onReset: () => void }) {
         </div>
         <div className="flex-1">
           <h2 className="text-[20px] font-semibold text-[#166534]">
-            All violations resolved
+            No findings left in this sample
           </h2>
           <p className="text-sm text-[#15803D] mt-0.5">
-            Your code now meets EU AI Act requirements for this demo.
+            This does not mean the code is compliant. A person still has to review the bias results.
           </p>
           <button
             type="button"
@@ -242,7 +216,9 @@ function ViolationCard({
               {violation.severity}
             </span>
             <a
-              href={`/compliance/article-${articleId}`}
+              href={`https://artificialintelligenceact.eu/article/${articleId}/`}
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-xs font-medium text-[#2563EB] hover:text-[#1D4ED8] hover:underline focus:outline-none focus:ring-2 focus:ring-[#3B82F6] focus:ring-offset-2 rounded"
             >
               {violation.articleFull}
@@ -260,7 +236,7 @@ function ViolationCard({
 
       <div className="bg-[#F0FDF4] border border-[#BBF7D0] rounded-md p-4 mb-4">
         <p className="text-[11px] font-semibold text-[#166534] uppercase tracking-wider mb-2">
-          Suggested fix:
+          Suggested change:
         </p>
         <pre className="text-[13px] font-mono text-[#15803D] bg-white border border-[#86EFAC] rounded p-3 overflow-x-auto">
           <code>{violation.suggestedFix}</code>
@@ -285,7 +261,7 @@ function ViolationCard({
         className="text-sm font-medium text-[#2563EB] hover:text-[#1D4ED8] hover:underline flex items-center gap-1 transition-colors focus:outline-none focus:ring-2 focus:ring-[#3B82F6] focus:ring-offset-2 rounded"
         aria-expanded={showFullArticle}
       >
-        {showFullArticle ? "Hide" : "View"} full article text
+        {showFullArticle ? "Hide" : "View"} article summary
         <svg
           className={`w-4 h-4 transition-transform duration-200 ${showFullArticle ? "rotate-180" : ""}`}
           fill="none"
@@ -304,13 +280,12 @@ function ViolationCard({
       {showFullArticle && (
         <div className="mt-4 p-4 bg-[#EFF6FF] border border-[#BFDBFE] rounded-md">
           <p className="text-[11px] font-semibold text-[#1E3A8A] uppercase tracking-wider mb-2">
-            Official EU AI Act Text:
+            Summary of Article 10:
           </p>
           <p className="text-[13px] text-[#1E3A8A] leading-relaxed">
-            Training, validation and testing data sets shall be subject to
-            appropriate data governance and management practices. Appropriate
-            measures shall be taken to detect, prevent and mitigate possible
-            biases in the data sets.
+            Training, validation and testing data for high-risk systems must
+            be properly governed. That includes examining the data for possible
+            biases and taking measures to detect, prevent and mitigate them.
           </p>
           <a
             href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng"
@@ -369,114 +344,15 @@ function EditableCodeEditor({
         rows={Math.max(18, lines.length + 1)}
         className="block w-full pl-14 pr-4 py-0 resize-y bg-transparent border-0 focus:ring-0 focus:outline-none text-[#1F2937] font-mono text-sm align-top"
         style={{ tabSize: 4, lineHeight: lineHeight }}
-        placeholder="Edit the code to fix violations..."
+        placeholder="Edit the sample code..."
         aria-label="Editable code"
       />
     </div>
   );
 }
 
-function ConsultantSection({
-  selectedId,
-  onSelect,
-  isVisible,
-}: {
-  selectedId: string | null;
-  onSelect: (id: string | null) => void;
-  isVisible: boolean;
-}) {
-  const selected = CONSULTANTS.find((c) => c.id === selectedId);
-
-  if (!isVisible) return null;
-
-  return (
-    <section className="mt-12 pt-12 border-t border-[#E5E7EB]">
-      <div className="mb-8">
-        <h2 className="text-[24px] font-light text-[#111827] mb-2">
-          Schedule a consultation
-        </h2>
-        <p className="text-[15px] text-[#6B7280]">
-          Choose an advisor to book a compliance review call
-        </p>
-      </div>
-
-      <div className="grid sm:grid-cols-3 gap-6 mb-8">
-        {CONSULTANTS.map((consultant) => (
-          <button
-            key={consultant.id}
-            onClick={() => onSelect(selectedId === consultant.id ? null : consultant.id)}
-            className={`group text-left p-6 rounded-lg border-2 transition-all duration-200 ${
-              selectedId === consultant.id
-                ? "border-[#0f172a] bg-[#f8fafc] shadow-md"
-                : "border-[#E5E7EB] bg-white hover:border-[#94a3b8]"
-            }`}
-          >
-            <div className="aspect-square w-full max-w-[140px] mx-auto mb-4 rounded-full overflow-hidden bg-[#e2e8f0]">
-              <img
-                src={consultant.photo}
-                alt={consultant.name}
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <h3 className="text-[17px] font-semibold text-[#111827]">
-              {consultant.name}
-            </h3>
-            <p className="text-[13px] text-[#64748b] mt-0.5">
-              {consultant.role}
-            </p>
-            <p className="text-[12px] text-[#94a3b8] mt-2">
-              {consultant.expertise}
-            </p>
-            <span
-              className={`inline-block mt-3 text-sm font-medium ${
-                selectedId === consultant.id
-                  ? "text-[#0f172a]"
-                  : "text-[#64748b] group-hover:text-[#0f172a]"
-              }`}
-            >
-              {selectedId === consultant.id ? "Selected" : "Select"} →
-            </span>
-          </button>
-        ))}
-      </div>
-
-      {selected && (
-        <div className="bg-[#0f172a] rounded-lg p-8 text-white text-center">
-          <p className="text-[15px] text-[#94a3b8] mb-2">
-            Book a call with {selected.name}
-          </p>
-          <a
-            href={selected.bookingUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-white text-[#0f172a] text-[15px] font-medium rounded hover:bg-[#f1f5f9] transition-colors"
-          >
-            Book a call
-            <svg
-              className="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-              />
-            </svg>
-          </a>
-        </div>
-      )}
-    </section>
-  );
-}
-
 export default function InteractiveViolationDemo() {
   const [code, setCode] = useState(INITIAL_CODE);
-  const [selectedConsultant, setSelectedConsultant] = useState<string | null>(
-    null
-  );
 
   const activeViolations = useMemo(() => {
     return VIOLATION_DEFINITIONS.filter((v) => !v.checkFixed(code));
@@ -489,10 +365,10 @@ export default function InteractiveViolationDemo() {
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
         <header className="mb-8">
           <h1 className="text-[30px] font-light text-[#111827] leading-tight mb-2">
-            train.py – Ventura Analysis
+            train.py: sample findings
           </h1>
           <p className="text-base text-[#6B7280]">
-            EU AI Act Compliance Scan · Edit the code to fix violations
+            Sample data · Edit the code to clear the findings
           </p>
         </header>
 
@@ -546,11 +422,23 @@ export default function InteractiveViolationDemo() {
               ))}
             </div>
 
-            <ConsultantSection
-              selectedId={selectedConsultant}
-              onSelect={setSelectedConsultant}
-              isVisible={allFixed}
-            />
+            {allFixed && (
+              <section className="mt-12 pt-12 border-t border-[#E5E7EB]">
+                <h2 className="text-[24px] font-light text-[#111827] mb-2">
+                  Want to try this on your own code?
+                </h2>
+                <p className="text-[15px] text-[#6B7280] mb-6">
+                  The scanner is in development. Leave your details and we will
+                  contact you about the pilot.
+                </p>
+                <Link
+                  href="#request"
+                  className="inline-block px-6 py-3 bg-[#0f172a] text-white text-[15px] font-medium rounded hover:bg-[#1e293b] transition-colors"
+                >
+                  Request a demo
+                </Link>
+              </section>
+            )}
           </div>
         </div>
       </div>

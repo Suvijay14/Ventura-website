@@ -20,7 +20,7 @@ export default function DemoRequestsAdmin() {
       setRequests(data || []);
     } catch (err) {
       console.error("Error fetching requests:", err);
-      setError("Failed to load demo requests. Ensure SUPABASE_SERVICE_ROLE_KEY is set in .env.local");
+      setError("Could not load demo requests. Sign in with an account listed in ADMIN_EMAILS.");
     } finally {
       setLoading(false);
     }

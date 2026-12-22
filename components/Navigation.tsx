@@ -7,18 +7,13 @@ import {
   ChevronDown,
   FileText,
   Newspaper,
-  Calendar,
   BookOpen,
   Mail,
   BookMarked,
-  Code,
-  Github,
   Shield,
-  Search,
   Building2,
   ShieldCheck,
   FileCheck,
-  Activity,
   Layers,
   Sparkles,
 } from "lucide-react";
@@ -42,45 +37,27 @@ const platformSections: DropdownSection[] = [
     items: [
       {
         icon: Layers,
-        label: "EU AI Act Platform",
-        description: "A single platform for everything AI compliance",
-        href: "/platform",
+        label: "How It Will Work",
+        description: "The planned product in three steps",
+        href: "/#platform",
       },
       {
         icon: Sparkles,
-        label: "Automated Scanning",
-        description: "Autonomous code analysis",
-        href: "/platform/scanning",
-        badge: "NEW",
-      },
-    ],
-  },
-  {
-    title: "KEY CAPABILITIES",
-    items: [
-      {
-        icon: Search,
-        label: "AI Discovery & Inventory",
-        description: "Discover and catalog all AI systems",
-        href: "/capabilities/discovery",
-      },
-      {
-        icon: ShieldCheck,
-        label: "Risk Assessment & Testing",
-        description: "Detect bias, hallucination & safety issues",
-        href: "/capabilities/testing",
+        label: "Sample Demo",
+        description: "Try a mock-up on sample code",
+        href: "/demo",
       },
       {
         icon: FileCheck,
-        label: "Policy Enforcement",
-        description: "Enforce governance policies automatically",
-        href: "/capabilities/enforcement",
+        label: "Planned Coverage",
+        description: "The EU AI Act areas we are building for",
+        href: "/capabilities",
       },
       {
-        icon: Activity,
-        label: "Compliance & Audit",
-        description: "Generate audit-ready compliance reports",
-        href: "/capabilities/audit",
+        icon: ShieldCheck,
+        label: "Compliance Assessment",
+        description: "Answer five steps to see which duties may apply",
+        href: "/assessment",
       },
     ],
   },
@@ -88,34 +65,25 @@ const platformSections: DropdownSection[] = [
 
 const resourcesSections: DropdownSection[] = [
   {
-    title: "INSIGHTS",
+    title: "RESOURCES",
     items: [
-      { icon: FileText, label: "Blog", description: "Ideas and insights from our team", href: "/insights" },
-      { icon: Newspaper, label: "News", description: "Recent updates and highlights", href: "/news" },
-      { icon: Calendar, label: "Events & Webinars", description: "Live and virtual events", href: "/learn" },
-      { icon: BookOpen, label: "Papers & Research", description: "Detailed research papers & guides", href: "/learn" },
-      { icon: Mail, label: "Newsletter", description: "The Ventura Brief", href: "/contact" },
+      { icon: FileText, label: "Insights", description: "Official articles on the EU AI Act", href: "/insights" },
+      { icon: Newspaper, label: "News", description: "Key dates and changes to the regulation", href: "/news" },
+      { icon: BookOpen, label: "Official EU Videos", description: "Explainers from the EU institutions", href: "/learn" },
       { icon: BookMarked, label: "Glossary Terms", description: "Learn key terms", href: "/glossary" },
-    ],
-  },
-  {
-    title: "TECH HUB",
-    items: [
-      { icon: Code, label: "Technical Documentation", description: "Developer guides and documentation", href: "/learn" },
-      { icon: Github, label: "GitHub Projects & APIs", description: "Explore our APIs and opensource tools", href: "/integrations" },
-      { icon: Shield, label: "Security Testing", description: "Simulate attacks on AI systems", href: "/security" },
+      { icon: Shield, label: "Security & Privacy", description: "How we are designing the scanner", href: "/security" },
     ],
   },
 ];
 
-const customersSections: DropdownSection[] = [
+const industriesSections: DropdownSection[] = [
   {
-    title: "CASE STUDIES",
+    title: "INDUSTRIES",
     items: [
       {
         icon: Building2,
-        label: "Enterprise Success Stories",
-        description: "See how companies achieve compliance",
+        label: "High-Risk Sectors",
+        description: "Where the EU AI Act sets stricter duties",
         href: "/industries",
       },
     ],
@@ -126,7 +94,7 @@ const companySections: DropdownSection[] = [
   {
     title: "COMPANY",
     items: [
-      { icon: Building2, label: "About Us", description: "Our mission and team", href: "/about" },
+      { icon: Building2, label: "About Us", description: "What Ventura is building", href: "/about" },
       { icon: Mail, label: "Contact", description: "Get in touch", href: "/contact" },
     ],
   },
@@ -182,7 +150,7 @@ export default function Navigation() {
             onMouseLeave={() => setActiveDropdown(null)}
           >
             <Link
-              href="/platform"
+              href="/#platform"
               className={dropdownTriggerClass(pathname.startsWith("/platform"))}
             >
               Platform
@@ -217,7 +185,7 @@ export default function Navigation() {
               <ChevronDown className="w-4 h-4" />
             </Link>
             {activeDropdown === "industries" && (
-              <DropdownMenu sections={customersSections} />
+              <DropdownMenu sections={industriesSections} />
             )}
           </div>
 
@@ -334,7 +302,7 @@ export default function Navigation() {
         <div className="lg:hidden absolute top-20 left-0 right-0 bg-white border-b border-[#e2e8f0] py-6 px-8">
           <div className="flex flex-col gap-4">
             <Link
-              href="/platform"
+              href="/#platform"
               onClick={() => setMobileOpen(false)}
               className={`text-base ${pathname === "/platform" ? "text-[#111827] font-medium" : "text-[#6B7280] hover:text-[#111827]"}`}
             >

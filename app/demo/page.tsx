@@ -79,7 +79,7 @@ export default function DemoPage() {
             See Ventura in Action
           </h1>
           <p className="text-xl text-[#64748b]">
-            Interactive demonstration of source code compliance analysis
+            An interactive mock-up on sample code. It shows how findings could look.
           </p>
         </div>
       </section>
@@ -88,7 +88,7 @@ export default function DemoPage() {
       <div className="bg-[#f8fafc] border-b border-[#e2e8f0] py-6 px-8">
         <div className="max-w-[1400px] mx-auto flex items-center justify-between">
           <p className="text-sm text-[#64748b]">
-            Demo: Edit the code to fix violations in real-time
+            Sample data: edit the code to clear the findings
           </p>
           <Link
             href="/get-started"
@@ -103,7 +103,7 @@ export default function DemoPage() {
       <InteractiveViolationDemo />
 
       {/* Email capture section */}
-      <section className="py-20 bg-gradient-to-b from-white to-gray-50">
+      <section id="request" className="scroll-mt-20 py-20 bg-gradient-to-b from-white to-gray-50">
         <div className="container mx-auto px-6 max-w-7xl">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             {/* Left - Benefits */}
@@ -118,10 +118,9 @@ export default function DemoPage() {
                 <span className="text-indigo-600">walkthrough?</span>
               </h2>
               <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-                Join enterprise leaders using Ventura to transform EU AI Act
-                compliance. We&apos;ll show you how teams go from months of
-                delays to shipping AI in days – with full visibility, continuous
-                testing, and audit-ready evidence.
+                Ventura is in development and we are looking for pilot teams.
+                Tell us where to reach you and we&apos;ll show you what we have
+                and what comes next.
               </p>
               <div className="grid sm:grid-cols-2 gap-3">
                 <div className="flex items-start gap-2">
@@ -139,7 +138,7 @@ export default function DemoPage() {
                     </svg>
                   </div>
                   <span className="text-gray-700 text-sm">
-                    Full visibility into AI systems
+                    See where your code uses AI
                   </span>
                 </div>
                 <div className="flex items-start gap-2">
@@ -157,7 +156,7 @@ export default function DemoPage() {
                     </svg>
                   </div>
                   <span className="text-gray-700 text-sm">
-                    Continuous risk testing
+                    See which duties may apply
                   </span>
                 </div>
                 <div className="flex items-start gap-2">
@@ -175,7 +174,7 @@ export default function DemoPage() {
                     </svg>
                   </div>
                   <span className="text-gray-700 text-sm">
-                    Audit-ready evidence
+                    Keep evidence for legal review
                   </span>
                 </div>
                 <div className="flex items-start gap-2">
@@ -193,7 +192,7 @@ export default function DemoPage() {
                     </svg>
                   </div>
                   <span className="text-gray-700 text-sm">
-                    Ship AI projects faster
+                    Shape what we build first
                   </span>
                 </div>
               </div>
@@ -222,8 +221,7 @@ export default function DemoPage() {
                     Request Received!
                   </h3>
                   <p className="text-gray-600 mb-6">
-                    We&apos;ll be in touch within 24 hours to schedule your
-                    personalized demo.
+                    We&apos;ll be in touch to schedule your personalized demo.
                   </p>
                   <a
                     href="/"
@@ -297,14 +295,7 @@ export default function DemoPage() {
                       {loading ? "Submitting..." : "Request Demo"}
                     </button>
                     <p className="text-xs text-gray-500 text-center">
-                      By submitting, you agree to our{" "}
-                      <a
-                        href="/privacy"
-                        className="text-indigo-600 hover:underline"
-                      >
-                        Privacy Policy
-                      </a>
-                      . We&apos;ll never share your information.
+                      We store these details only to reply to your request.
                     </p>
                   </form>
                 </div>

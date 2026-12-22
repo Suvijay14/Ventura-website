@@ -80,7 +80,7 @@ export default function LearnPage() {
                   Code Analysis Demo
                 </h3>
                 <p className="text-[15px] text-[#64748b] mb-4">
-                  See how Ventura identifies violations with line-by-line analysis
+                  See sample findings with line-by-line notes
                 </p>
                 <span className="text-[15px] font-medium text-[#0f172a]">
                   View Demo →
@@ -108,7 +108,7 @@ export default function LearnPage() {
                   Our Capabilities
                 </h3>
                 <p className="text-[15px] text-[#64748b] mb-4">
-                  How Ventura helps you meet EU AI Act requirements
+                  The EU AI Act areas Ventura is being built to cover
                 </p>
                 <span className="text-[15px] font-medium text-[#0f172a]">
                   Explore →

@@ -24,27 +24,38 @@ export function calculateComplianceScore(answers: AssessmentAnswers): number {
   return maxScore > 0 ? Math.round((totalScore / maxScore) * 100) : 0;
 }
 
-export function getCriticalGaps(answers: AssessmentAnswers): number {
-  const score = calculateComplianceScore(answers);
-  if (score >= 80) return 0;
-  if (score >= 60) return 2;
-  if (score >= 40) return 5;
-  return 8;
+export interface Deadline {
+  label: string;
+  /** Null when the duties already apply. */
+  date: Date | null;
 }
 
-export function getHighPriorityGaps(answers: AssessmentAnswers): number {
-  const score = calculateComplianceScore(answers);
-  if (score >= 80) return 2;
-  if (score >= 60) return 6;
-  if (score >= 40) return 10;
-  return 12;
+/** Dates as amended by the Digital Omnibus on AI (in force since July 2026). */
+export function getDeadline(riskLevel: RiskLevel): Deadline {
+  switch (riskLevel) {
+    case "prohibited":
+      return {
+        label: "Already applies. The Article 5 bans are in force.",
+        date: null,
+      };
+    case "high-risk":
+      return {
+        label:
+          "2 December 2027 for Annex III systems (2 August 2028 for AI in products covered by Annex I)",
+        date: new Date("2027-12-02"),
+      };
+    default:
+      return {
+        label:
+          "Any Article 50 transparency duties already apply, since 2 August 2026",
+        date: null,
+      };
+  }
 }
 
-export function getDaysUntilDeadline(): number {
-  const deadline = new Date("2026-08-02");
-  const now = new Date();
-  const diff = deadline.getTime() - now.getTime();
-  return Math.ceil(diff / (1000 * 60 * 60 * 24));
+export function getDaysUntil(date: Date): number {
+  const diff = date.getTime() - Date.now();
+  return Math.max(0, Math.ceil(diff / (1000 * 60 * 60 * 24)));
 }
 
 const ARTICLE_MAPPING: { key: keyof AssessmentAnswers; article: string; total: number }[] = [

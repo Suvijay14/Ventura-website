@@ -101,14 +101,16 @@ export default async function StrategyListPage() {
           <p className="mt-3 text-base text-slate-600 sm:text-sm">
             AI-powered strategic research. Deep analysis in 12–15 minutes.
           </p>
-          <div className="mt-8 flex justify-center sm:justify-start">
-            <Link
-              href="/app/strategy/new"
-              className="inline-flex rounded-md bg-[#0D1B2A] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1A3A5C]"
-            >
-              Start New Research →
-            </Link>
-          </div>
+          {user ? (
+            <div className="mt-8 flex justify-center sm:justify-start">
+              <Link
+                href="/app/strategy/new"
+                className="inline-flex rounded-md bg-[#0D1B2A] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1A3A5C]"
+              >
+                Start New Research →
+              </Link>
+            </div>
+          ) : null}
         </section>
 
         {loadError ? (
@@ -120,7 +122,7 @@ export default async function StrategyListPage() {
 
         {!user ? (
           <p className="mt-6 text-sm text-slate-600">
-            Sign in to sync your briefs across devices. You can still start research below.
+            Strategy Intelligence is only open to signed-in users for now.
           </p>
         ) : null}
 
@@ -149,16 +151,20 @@ export default async function StrategyListPage() {
             <div className="mt-6 rounded-md border border-[#E0E6EE] bg-white px-6 py-16 text-center shadow-sm">
               <p className="text-base font-semibold text-[#0D1B2A]">No research yet</p>
               <p className="mt-2 text-sm text-slate-600">
-                Start your first strategic brief to see results here
+                {user
+                  ? "Start your first strategic brief to see results here"
+                  : "Sign in to see your research"}
               </p>
-              <div className="mt-8 flex justify-center">
-                <Link
-                  href="/app/strategy/new"
-                  className="inline-flex rounded-md bg-[#0D1B2A] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1A3A5C]"
-                >
-                  Start Research →
-                </Link>
-              </div>
+              {user ? (
+                <div className="mt-8 flex justify-center">
+                  <Link
+                    href="/app/strategy/new"
+                    className="inline-flex rounded-md bg-[#0D1B2A] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1A3A5C]"
+                  >
+                    Start Research →
+                  </Link>
+                </div>
+              ) : null}
             </div>
           ) : (
             <div className="mt-6 overflow-hidden rounded-md border border-[#E0E6EE] bg-white shadow-sm">

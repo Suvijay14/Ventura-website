@@ -25,7 +25,7 @@ const capabilityIcons: Record<string, React.ComponentType<{ className?: string; 
 export const metadata = {
   title: "Capabilities | Ventura",
   description:
-    "Comprehensive EU AI Act compliance coverage: data governance, human oversight, technical documentation, and risk management.",
+    "Planned EU AI Act coverage: data governance, human oversight, technical documentation, and risk management.",
 };
 
 export default function CapabilitiesPage() {
@@ -35,14 +35,14 @@ export default function CapabilitiesPage() {
       <section className="pt-32 pb-16 bg-white">
         <div className="max-w-[900px] mx-auto px-8 lg:px-20 text-center">
           <p className="text-[11px] uppercase tracking-[0.15em] font-semibold text-[#64748b] mb-4">
-            Regulatory Capabilities
+            Planned Coverage
           </p>
           <h1 className="text-[48px] sm:text-[56px] font-light leading-[1.2] text-[#0f172a] mb-6">
-            Comprehensive Coverage Across EU AI Act Requirements
+            The EU AI Act Areas We Are Building For
           </h1>
           <p className="text-xl text-[#64748b]">
-            Ventura scans your codebase against all major EU AI Act
-            requirements, identifying violations at the source code level.
+            The scanner is in development. This is the coverage we plan, and
+            some of it will always need answers from people, not code.
           </p>
         </div>
       </section>
@@ -114,7 +114,7 @@ export default function CapabilitiesPage() {
             href="/get-started"
             className="inline-block px-8 py-4 border-2 border-[#0f172a] text-[#0f172a] text-[15px] font-medium rounded hover:bg-[#0f172a] hover:text-white transition-colors"
           >
-            Discover our solution
+            Get started
           </Link>
         </div>
       </section>

@@ -40,7 +40,7 @@ export async function POST(request: Request) {
         html: `
           <h2>Thanks for your interest!</h2>
           <p>Hi ${name || "there"},</p>
-          <p>We received your demo request and will be in touch within 24 hours to schedule your personalized Ventura demo.</p>
+          <p>We received your demo request and will be in touch to schedule your personalized Ventura demo.</p>
           <p>In the meantime, feel free to explore our <a href="${process.env.NEXT_PUBLIC_SITE_URL || "https://ventura.com"}/learn">resources</a>.</p>
           <p>Best,<br>The Ventura Team</p>
         `,

@@ -5,7 +5,6 @@ export interface Integration {
   description: string;
   features: string[];
   tags: { label: string; color: string }[];
-  docsHref: string;
   ring?: 1 | 2 | 3; // For orbital viz: 1=inner, 2=mid, 3=outer
 }
 
@@ -22,12 +21,7 @@ export const integrations: Integration[] = [
       "Suggested fixes",
       "Branch protection",
     ],
-    tags: [
-      { label: "Easy Setup", color: "green" },
-      { label: "OAuth", color: "blue" },
-      { label: "GitHub App", color: "violet" },
-    ],
-    docsHref: "/docs/integrations/github",
+    tags: [{ label: "Planned", color: "blue" }],
     ring: 1,
   },
   {
@@ -42,11 +36,7 @@ export const integrations: Integration[] = [
       "Security dashboard",
       "Compliance reports",
     ],
-    tags: [
-      { label: "Easy Setup", color: "green" },
-      { label: "CI/CD", color: "blue" },
-    ],
-    docsHref: "/docs/integrations/gitlab",
+    tags: [{ label: "Planned", color: "blue" }],
     ring: 1,
   },
   {
@@ -60,10 +50,7 @@ export const integrations: Integration[] = [
       "Bitbucket Pipelines",
       "Code insights",
     ],
-    tags: [
-      { label: "Easy Setup", color: "green" },
-    ],
-    docsHref: "/docs/integrations/bitbucket",
+    tags: [{ label: "Planned", color: "blue" }],
     ring: 1,
   },
   {
@@ -78,11 +65,7 @@ export const integrations: Integration[] = [
       "Quick fix suggestions",
       "Status bar indicator",
     ],
-    tags: [
-      { label: "Developer Favorite", color: "violet" },
-      { label: "Free", color: "green" },
-    ],
-    docsHref: "/docs/integrations/vscode",
+    tags: [{ label: "Planned", color: "blue" }],
     ring: 1,
   },
   {
@@ -96,11 +79,7 @@ export const integrations: Integration[] = [
       "Intention actions",
       "Multi-IDE support",
     ],
-    tags: [
-      { label: "PyCharm", color: "blue" },
-      { label: "IntelliJ", color: "blue" },
-    ],
-    docsHref: "/docs/integrations/jetbrains",
+    tags: [{ label: "Planned", color: "blue" }],
     ring: 1,
   },
   {
@@ -115,11 +94,7 @@ export const integrations: Integration[] = [
       "Fail on critical",
       "Artifact reports",
     ],
-    tags: [
-      { label: "Marketplace", color: "blue" },
-      { label: "5 min setup", color: "green" },
-    ],
-    docsHref: "/docs/integrations/github-actions",
+    tags: [{ label: "Planned", color: "blue" }],
     ring: 2,
   },
   {
@@ -133,10 +108,7 @@ export const integrations: Integration[] = [
       "HTML reports",
       "Build blocking",
     ],
-    tags: [
-      { label: "Enterprise", color: "violet" },
-    ],
-    docsHref: "/docs/integrations/jenkins",
+    tags: [{ label: "Planned", color: "blue" }],
     ring: 2,
   },
   {
@@ -146,14 +118,11 @@ export const integrations: Integration[] = [
     description:
       "Orb for one-line integration. Scan on every build with configurable fail conditions.",
     features: [
-      "Orb available",
+      "CircleCI orb",
       "One-line setup",
       "Configurable rules",
     ],
-    tags: [
-      { label: "Orb", color: "blue" },
-    ],
-    docsHref: "/docs/integrations/circleci",
+    tags: [{ label: "Planned", color: "blue" }],
     ring: 2,
   },
   {
@@ -168,11 +137,7 @@ export const integrations: Integration[] = [
       "Slash commands",
       "Fix suggestions",
     ],
-    tags: [
-      { label: "OAuth", color: "blue" },
-      { label: "Bot", color: "violet" },
-    ],
-    docsHref: "/docs/integrations/slack",
+    tags: [{ label: "Planned", color: "blue" }],
     ring: 2,
   },
   {
@@ -186,10 +151,7 @@ export const integrations: Integration[] = [
       "Bot commands",
       "Channel notifications",
     ],
-    tags: [
-      { label: "Enterprise", color: "violet" },
-    ],
-    docsHref: "/docs/integrations/teams",
+    tags: [{ label: "Planned", color: "blue" }],
     ring: 2,
   },
   {
@@ -204,10 +166,7 @@ export const integrations: Integration[] = [
       "Status sync",
       "Dashboard",
     ],
-    tags: [
-      { label: "Atlassian", color: "blue" },
-    ],
-    docsHref: "/docs/integrations/jira",
+    tags: [{ label: "Planned", color: "blue" }],
     ring: 2,
   },
 ];

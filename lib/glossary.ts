@@ -69,7 +69,7 @@ export const glossary: GlossaryTerm[] = [
       "AI systems that can be used for a wide range of tasks. GPAI models with systemic risk face additional obligations including model evaluation, adversarial testing, and incident reporting.",
     category: "Technical",
     relatedArticles: ["/insights"],
-    euArticle: "Article 52",
+    euArticle: "Articles 3(63) and 51 to 55",
   },
   {
     term: "Risk Management System",
@@ -109,7 +109,7 @@ export const glossary: GlossaryTerm[] = [
       "The conformity marking indicating that an AI system meets EU requirements. High-risk AI systems must bear CE marking before being placed on the market.",
     category: "Business",
     relatedArticles: ["/insights"],
-    euArticle: "Article 49",
+    euArticle: "Article 48",
   },
   {
     term: "Notified Body",

@@ -1,8 +1,8 @@
-import { cookies } from "next/headers";
 import { after } from "next/server";
 import { NextResponse } from "next/server";
 import { runStrategyPipeline } from "@/lib/strategy-pipeline";
 import { createServerClient as createAdminSupabaseClient } from "@/lib/supabase";
+import { getStrategyRouteUser } from "@/lib/strategy-route-auth";
 import type { ResearchDepth, StrategyInputType } from "@/lib/strategy-types";
 
 interface CreateBody {
@@ -31,20 +31,6 @@ function deriveInputType(
 }
 
 export async function POST(request: Request) {
-  const cookieStore = await cookies();
-  console.log("=== STRATEGY CREATE DEBUG ===");
-  console.log("All cookies:", cookieStore.getAll().map((c) => c.name));
-  const headersObj: Record<string, string> = {};
-  request.headers.forEach((value, key) => {
-    headersObj[key] =
-      key.toLowerCase() === "authorization"
-        ? value.startsWith("Bearer ")
-          ? "Bearer …[redacted]"
-          : "…[redacted]"
-        : value;
-  });
-  console.log("Headers:", headersObj);
-
   let body: CreateBody;
   try {
     body = (await request.json()) as CreateBody;
@@ -67,13 +53,23 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Extracted document text is too large." }, { status: 400 });
   }
 
-  const user = { id: "test-user-id" };
+  const { user, error: authError } = await getStrategyRouteUser(request);
+
+  if (authError || !user) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
 
   const admin = createAdminSupabaseClient();
 
-  const org_id = "test-org-id";
-  void user;
-  void org_id;
+  let orgId: string | null = null;
+  const { data: profile, error: profileErr } = await admin
+    .from("profiles")
+    .select("org_id")
+    .eq("id", user.id)
+    .maybeSingle();
+  if (!profileErr && profile && typeof profile.org_id === "string") {
+    orgId = profile.org_id as string;
+  }
 
   const rawInput = buildRawInput(situation, body.company);
   const inputType = deriveInputType(situation, documentContent);
@@ -88,8 +84,8 @@ export async function POST(request: Request) {
   const { data: inserted, error: insertErr } = await admin
     .from("strategy_briefs")
     .insert({
-      org_id: null,
-      created_by: null,
+      org_id: orgId,
+      created_by: user.id,
       title,
       input_type: inputType,
       raw_input: rawInput,

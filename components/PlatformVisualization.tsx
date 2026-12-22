@@ -90,10 +90,10 @@ export default function PlatformVisualization() {
         {/* Header */}
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-light text-[#0f172a] mb-4">
-            Complete Compliance Platform
+            How Ventura Will Work
           </h2>
           <p className="text-xl text-[#64748b] max-w-2xl mx-auto">
-            End-to-end EU AI Act compliance in three steps
+            The planned product, in three steps. It is in development.
           </p>
         </div>
 
@@ -192,7 +192,7 @@ export default function PlatformVisualization() {
               {activeStep === 'scan' && (
                 <div className="absolute top-full mt-4 left-1/2 transform -translate-x-1/2 bg-white rounded-lg shadow-xl p-4 w-64 border border-[#e2e8f0] z-30">
                   <p className="text-sm text-[#475569]">
-                    Connect repositories and scan source code for EU AI Act compliance
+                    Scan source code for signs of AI use and missing evidence
                   </p>
                 </div>
               )}
@@ -214,7 +214,7 @@ export default function PlatformVisualization() {
               {activeStep === 'analyze' && (
                 <div className="absolute top-1/2 right-full mr-4 transform -translate-y-1/2 bg-white rounded-lg shadow-xl p-4 w-64 border border-[#e2e8f0] z-30 hidden md:block">
                   <p className="text-sm text-[#475569]">
-                    Detect violations against 113 EU AI Act articles with detailed analysis
+                    Match findings to the EU AI Act articles they relate to
                   </p>
                 </div>
               )}
@@ -236,7 +236,7 @@ export default function PlatformVisualization() {
               {activeStep === 'comply' && (
                 <div className="absolute top-1/2 left-full ml-4 transform -translate-y-1/2 bg-white rounded-lg shadow-xl p-4 w-64 border border-[#e2e8f0] z-30 hidden md:block">
                   <p className="text-sm text-[#475569]">
-                    Apply suggested fixes and maintain continuous compliance
+                    Record fixes, decisions and who approved them
                   </p>
                 </div>
               )}
@@ -316,7 +316,7 @@ export default function PlatformVisualization() {
             </div>
             <h3 className="text-lg font-semibold text-[#0f172a] mb-2">1. Scan</h3>
             <p className="text-sm text-[#64748b]">
-              Connect your repositories and discover all AI systems across your organization
+              Find where your code uses AI models, training scripts and sensitive data
             </p>
           </div>
 
@@ -328,7 +328,7 @@ export default function PlatformVisualization() {
             </div>
             <h3 className="text-lg font-semibold text-[#0f172a] mb-2">2. Analyze</h3>
             <p className="text-sm text-[#64748b]">
-              Detect violations with automated code analysis against EU AI Act requirements
+              See which duties may apply, with the file, line and article for each finding
             </p>
           </div>
 
@@ -340,7 +340,7 @@ export default function PlatformVisualization() {
             </div>
             <h3 className="text-lg font-semibold text-[#0f172a] mb-2">3. Comply</h3>
             <p className="text-sm text-[#64748b]">
-              Apply fixes and maintain continuous compliance with automated monitoring
+              Fix it or record why it is acceptable, and keep the evidence for legal review
             </p>
           </div>
 
@@ -352,7 +352,7 @@ export default function PlatformVisualization() {
             href="/demo" 
             className="inline-flex items-center px-8 py-4 bg-[#0f172a] text-white rounded-lg hover:bg-[#1e293b] transition-colors font-medium text-lg"
           >
-            See Platform in Action
+            See the Sample Demo
           </Link>
         </div>
 
