@@ -216,7 +216,7 @@ export default function StepFive() {
               >
                 <p className="font-medium">Join the Scanner Pilot</p>
                 <p className="text-sm text-[#94a3b8] mt-1">
-                  The code scanner is in development. Leave your details to hear about the pilot
+                  The code scanner is an early version. Leave your details to hear about the pilot
                 </p>
               </a>
               <p className="text-sm text-[#94a3b8] pt-4">

@@ -90,10 +90,10 @@ export default function PlatformVisualization() {
         {/* Header */}
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-light text-[#0f172a] mb-4">
-            How Ventura Will Work
+            Where Ventura Is Heading
           </h2>
           <p className="text-xl text-[#64748b] max-w-2xl mx-auto">
-            The planned product, in three steps. It is in development.
+            The full plan, in three steps. The early Mac app covers part of it today.
           </p>
         </div>
 

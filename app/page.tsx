@@ -1,5 +1,6 @@
 import Link from "next/link";
 import PlatformVisualization from "@/components/PlatformVisualization";
+import ProductScreenshots from "@/components/ProductScreenshots";
 
 export default function HomePage() {
   return (
@@ -17,9 +18,9 @@ export default function HomePage() {
                 Know what your AI code has to prove under the EU AI Act
               </h1>
               <p className="text-lg md:text-xl text-[#475569] leading-relaxed mb-8 max-w-xl">
-                Ventura is building source code analysis that shows which duties
-                may apply to your AI systems and what evidence your legal team
-                needs to review.
+                Ventura scans your source code, shows which duties may apply to
+                your AI systems and drafts the evidence your legal team needs
+                to review.
               </p>
               <div className="grid md:grid-cols-2 gap-4 mb-10">
                 <div className="flex items-start gap-3">
@@ -90,6 +91,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <ProductScreenshots />
 
       {/* Platform Visualization - Circular Workflow */}
       <div id="platform" className="scroll-mt-20">

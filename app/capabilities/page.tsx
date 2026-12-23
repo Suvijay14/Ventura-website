@@ -41,7 +41,7 @@ export default function CapabilitiesPage() {
             The EU AI Act Areas We Are Building For
           </h1>
           <p className="text-xl text-[#64748b]">
-            The scanner is in development. This is the coverage we plan, and
+            An early version covers part of this. It is the coverage we plan, and
             some of it will always need answers from people, not code.
           </p>
         </div>

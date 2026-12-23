@@ -3,7 +3,7 @@ import Link from "next/link";
 export const metadata = {
   title: "About | Ventura",
   description:
-    "Ventura is building source code analysis for the EU AI Act, to help organizations see which duties may apply and what evidence they need.",
+    "Ventura makes source code analysis for the EU AI Act, to help organizations see which duties may apply and what evidence they need.",
 };
 
 export default function AboutPage() {
@@ -16,12 +16,12 @@ export default function AboutPage() {
           </h1>
           <div className="prose prose-lg max-w-none">
             <p className="text-xl text-[#64748b] leading-relaxed mb-6">
-              Ventura is building source code analysis for the EU AI Act.
+              Ventura makes source code analysis for the EU AI Act.
               Founded in 2026, we want to help organizations see which duties
               may apply to their AI systems, and what evidence they need.
             </p>
             <p className="text-lg text-[#64748b] leading-relaxed mb-6">
-              The scanner is in development. It is designed to point to the
+              An early version of the scanner runs on Mac. It points to the
               file, the line and the article behind each finding, so that
               developers and legal teams can review the same record. It
               supports legal review and does not replace it.

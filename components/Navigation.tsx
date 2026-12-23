@@ -37,9 +37,9 @@ const platformSections: DropdownSection[] = [
     items: [
       {
         icon: Layers,
-        label: "How It Will Work",
-        description: "The planned product in three steps",
-        href: "/#platform",
+        label: "Inside the App",
+        description: "Screenshots of the early Mac version",
+        href: "/#product",
       },
       {
         icon: Sparkles,
@@ -134,7 +134,7 @@ export default function Navigation() {
         scrolled ? "border-b border-[#e2e8f0]" : ""
       }`}
     >
-      <div className="max-w-[1400px] mx-auto px-8 lg:px-20 w-full grid grid-cols-[1fr_auto_1fr] items-center gap-4">
+      <div className="max-w-[1400px] mx-auto px-8 lg:px-20 min-[87.5rem]:px-6 2xl:px-10 w-full grid grid-cols-[1fr_auto_1fr] items-center gap-4">
         <Link
           href="/"
           className="text-2xl font-bold tracking-[0.12em] text-[#0f172a] uppercase hover:opacity-90 transition-opacity justify-self-start"
@@ -142,7 +142,7 @@ export default function Navigation() {
           VENTURA
         </Link>
 
-        <div className="hidden lg:flex items-center justify-center gap-8">
+        <div className="hidden min-[87.5rem]:flex items-center justify-center gap-5 2xl:gap-7 whitespace-nowrap">
           {/* Platform Dropdown */}
           <div
             className="relative"
@@ -252,7 +252,7 @@ export default function Navigation() {
         </div>
 
         <div className="flex items-center justify-end gap-4 justify-self-end">
-          <div className="hidden lg:flex items-center gap-4">
+          <div className="hidden min-[87.5rem]:flex items-center gap-4 whitespace-nowrap">
             <Link
               href="/contact"
               className="text-base text-[#6B7280] hover:text-[#111827] transition-colors"
@@ -268,7 +268,7 @@ export default function Navigation() {
           </div>
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="lg:hidden p-2 text-[#64748b]"
+            className="min-[87.5rem]:hidden p-2 text-[#64748b]"
             aria-label="Toggle menu"
           >
             <svg
@@ -299,7 +299,7 @@ export default function Navigation() {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="lg:hidden absolute top-20 left-0 right-0 bg-white border-b border-[#e2e8f0] py-6 px-8">
+        <div className="min-[87.5rem]:hidden absolute top-20 left-0 right-0 bg-white border-b border-[#e2e8f0] py-6 px-8">
           <div className="flex flex-col gap-4">
             <Link
               href="/#platform"

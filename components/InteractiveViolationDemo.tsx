@@ -428,7 +428,7 @@ export default function InteractiveViolationDemo() {
                   Want to try this on your own code?
                 </h2>
                 <p className="text-[15px] text-[#6B7280] mb-6">
-                  The scanner is in development. Leave your details and we will
+                  The scanner is an early version. Leave your details and we will
                   contact you about the pilot.
                 </p>
                 <Link

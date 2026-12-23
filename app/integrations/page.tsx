@@ -100,7 +100,7 @@ export default function IntegrationsPage() {
             Command Line Tool: In Development
           </h2>
           <p className="text-[#64748b] mb-6">
-            There is nothing to install yet. We will publish the install command here when the first version is released.
+            There is no public download yet. We will publish the install command here when the first version is released.
           </p>
           <Link
             href="/demo"

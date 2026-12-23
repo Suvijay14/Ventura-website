@@ -118,7 +118,7 @@ export default function DemoPage() {
                 <span className="text-indigo-600">walkthrough?</span>
               </h2>
               <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-                Ventura is in development and we are looking for pilot teams.
+                An early version of Ventura runs on Mac, and we are looking for pilot teams.
                 Tell us where to reach you and we&apos;ll show you what we have
                 and what comes next.
               </p>

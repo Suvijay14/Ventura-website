@@ -18,7 +18,7 @@ export default function SecurityPage() {
             Privacy by Design
           </h1>
           <p className="text-xl text-[#64748b]">
-            The Ventura scanner is in development. This is how we are designing it.
+            An early version of the Ventura app runs on Mac. This is how it treats your code.
           </p>
         </div>
       </section>
@@ -30,7 +30,7 @@ export default function SecurityPage() {
               Local Scanning
             </h2>
             <p className="text-[#475569] leading-relaxed mb-4">
-              The scanner is being designed to run on your own machine or inside your own build pipeline, so that your source code does not need to be uploaded to Ventura.
+              The app scans on your own computer. Your source code and the files you use for a bias check are not uploaded to Ventura.
             </p>
           </div>
 
