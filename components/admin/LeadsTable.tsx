@@ -2,6 +2,7 @@
 
 import { Fragment, useMemo, useState } from "react";
 import { useSaved } from "@/lib/admin/useSaved";
+import { fileHref } from "@/lib/admin/paths";
 import type { AdminData, Lead, LeadStatus } from "@/lib/admin/types";
 
 const statuses: LeadStatus[] = ["new", "contacted", "replied", "qualified", "dropped"];
@@ -145,6 +146,9 @@ export default function LeadsTable({
           <dt>Links</dt>
           <dd className="flex flex-wrap gap-x-4 gap-y-1">
             <a href={l.website} target="_blank" rel="noopener noreferrer" className="underline">Website</a>
+            {l.review && (
+              <a href={fileHref(l.review)} target="_blank" className="underline">Our review</a>
+            )}
             <a href={l.source} target="_blank" rel="noopener noreferrer" className="underline">Source</a>
             {l.register && (
               <a href={l.register} target="_blank" rel="noopener noreferrer" className="underline">

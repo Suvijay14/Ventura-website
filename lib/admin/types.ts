@@ -24,6 +24,8 @@ export interface Lead {
   hook_en: string;
   origin_fr: string;
   origin_en: string;
+  /** Path of our review page in the locked files, when we have written one. */
+  review?: string;
 }
 
 export interface Program {
@@ -44,6 +46,40 @@ export interface Template {
   body: string;
 }
 
+export interface Audit {
+  name: string;
+  level: string;
+  result: string;
+  /** Label and path in the locked files. */
+  links: [string, string][];
+  folder: string;
+  repo?: string;
+  note?: string;
+  scan?: string[];
+  hand?: string[];
+  fixes?: string[];
+}
+
+export interface Company {
+  name: string;
+  website: string;
+  basis: "Website" | "Public code";
+  level: string;
+  point: string;
+  review: string;
+  seen: string[];
+  ask: string[];
+  help: string[];
+}
+
+export interface Overview {
+  intro: string;
+  partial_note: string;
+  start: { title: string; text: string; file?: string; href?: string }[];
+  done: { date: string; items: string[] }[];
+  open: string[];
+}
+
 export interface AdminData {
   updated: string;
   leads: Lead[];
@@ -51,4 +87,9 @@ export interface AdminData {
   templates: { fr: Template; en: Template };
   plan: { title: string; items: string[] }[];
   plan_sources: [string, string][];
+  audits: Audit[];
+  companies: Company[];
+  overview: Overview;
+  /** Path and size in bytes of every locked file. */
+  files: [string, number][];
 }

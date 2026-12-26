@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  /** Read from disk at run time, so it has to be packed with the route that serves it. */
+  outputFileTracingIncludes: {
+    "/admin/files/**": ["./lib/admin/files.enc"],
+  },
   async redirects() {
     return [
       {

@@ -1,6 +1,10 @@
 import Link from "next/link";
 
 const tabs = [
+  { href: "/admin", label: "Overview" },
+  { href: "/admin/companies", label: "Companies" },
+  { href: "/admin/audits", label: "Audits" },
+  { href: "/admin/folders", label: "Folders" },
   { href: "/admin/leads", label: "Leads" },
   { href: "/admin/programs", label: "Funding and partners" },
   { href: "/admin/plan", label: "Launch plan" },
@@ -20,7 +24,7 @@ export default function AdminShell({
   return (
     <main className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-20 py-10">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e2e8f0] mb-8">
-        <nav aria-label="Private area" className="flex flex-wrap gap-6">
+        <nav aria-label="Private area" className="flex flex-wrap gap-x-6">
           {tabs.map((tab) => (
             <Link
               key={tab.href}
@@ -44,7 +48,7 @@ export default function AdminShell({
         </form>
       </div>
       <h1 className="text-3xl font-light text-[#0f172a]">{title}</h1>
-      {updated && <p className="mt-1 text-sm text-[#64748b]">Researched {updated}</p>}
+      {updated && <p className="mt-1 text-sm text-[#64748b]">Leads and funding researched {updated}</p>}
       <div className="mt-8">{children}</div>
     </main>
   );

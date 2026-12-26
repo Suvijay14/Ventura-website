@@ -18,7 +18,7 @@ export default function AdminLogin() {
         body: JSON.stringify({ password }),
       });
       if (res.ok) {
-        window.location.assign("/admin/leads");
+        window.location.assign("/admin");
         return;
       }
       const data = await res.json().catch(() => null);
