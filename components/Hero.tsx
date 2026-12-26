@@ -36,7 +36,7 @@ export default function Hero() {
               </a>
             </div>
             <p className="mt-20 text-sm text-[#64748b]">
-              Compliance deadline: 2 August 2026
+              High-risk rules apply from 2 December 2027
             </p>
           </div>
 

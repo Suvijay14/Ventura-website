@@ -31,7 +31,7 @@ export default function VideoSection() {
               isn&apos;t a proposal or draft. It&apos;s law.
             </p>
             <p className="mt-6 text-[17px] leading-[1.75] text-[#475569]">
-              High-risk AI systems must comply by August 2, 2026. Ventura helps
+              High-risk AI systems must comply by December 2, 2027. Ventura helps
               you meet these requirements systematically, at the source code
               level.
             </p>
