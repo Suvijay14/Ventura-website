@@ -48,7 +48,7 @@ export default function AdminShell({
         </form>
       </div>
       <h1 className="text-3xl font-light text-[#0f172a]">{title}</h1>
-      {updated && <p className="mt-1 text-sm text-[#64748b]">Leads and funding researched {updated}</p>}
+      {updated && <p className="mt-1 text-sm text-[#64748b]">Leads and funding updated {updated}</p>}
       <div className="mt-8">{children}</div>
     </main>
   );

@@ -138,7 +138,7 @@ export default function LeadsTable({
           <dt>Contact</dt>
           <dd>{l.contact_name ? `${l.contact_name}, ${l.role}` : "No named person found. Use the company address or their contact form."}</dd>
           <dt>Email</dt>
-          <dd className="break-all">{l.email ? `${l.email} (${emailNote[l.email_kind].toLowerCase()})` : "None published for business contact"}</dd>
+          <dd className="break-all">{l.email ? `${l.email} (${emailNote[l.email_kind].toLowerCase()})` : "None found"}</dd>
           <dt>City</dt>
           <dd>{l.city || "Not checked"}</dd>
           <dt>Staff</dt>
@@ -173,7 +173,7 @@ export default function LeadsTable({
           <button type="button" className={button} onClick={() => copy(draft(l, "en"), "English draft")}>Copy English draft</button>
         </div>
         <pre className="whitespace-pre-wrap break-words font-sans text-[#475569] border border-[#e2e8f0] bg-white p-4 max-h-96 overflow-y-auto">
-          {draft(l, "fr")}
+          {draft(l, l.country === "France" ? "fr" : "en")}
         </pre>
       </div>
     </div>
