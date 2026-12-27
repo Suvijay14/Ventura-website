@@ -47,14 +47,20 @@ export async function loadAdminData(): Promise<AdminData | null> {
   }
 }
 
+/** Opens a locked binary. Layout: 16 bytes salt, 12 bytes iv, 16 bytes tag, then the gzipped text. */
+export async function openLocked(raw: Buffer): Promise<string> {
+  const password = await requirePassword();
+  const plain = decrypt(password, raw.subarray(0, 16), raw.subarray(16, 28), raw.subarray(28, 44), raw.subarray(44));
+  return gunzipSync(plain).toString("utf8");
+}
+
 /** One file from the locked bundle, or null if there is no such file. */
 export async function loadAdminFile(path: string): Promise<Buffer | null> {
   const password = await requirePassword();
   if (fileCache?.password !== password) {
-    // Layout: 16 bytes salt, 12 bytes iv, 16 bytes tag, then the gzipped JSON of path to base64.
+    // The text is JSON of path to base64.
     const raw = await readFile(join(process.cwd(), "lib/admin/files.enc"));
-    const plain = decrypt(password, raw.subarray(0, 16), raw.subarray(16, 28), raw.subarray(28, 44), raw.subarray(44));
-    const contents = JSON.parse(gunzipSync(plain).toString("utf8")) as Record<string, string>;
+    const contents = JSON.parse(await openLocked(raw)) as Record<string, string>;
     fileCache = { password, files: new Map(Object.entries(contents)) };
   }
   const found = fileCache.files.get(path);

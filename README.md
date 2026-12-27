@@ -49,6 +49,11 @@ recommendation, a confidence score and next steps. Runs are stored in Supabase, 
 Platform, capabilities, industries, integrations, a glossary, learning content and insights pages.
 Demo requests are saved to Supabase and trigger email notifications through Resend.
 
+### Private assistant (`/admin/assistant`)
+A chat for the team, behind the admin password. It searches the board, encrypted notes, the official AI Act
+text and live news headlines, and Claude writes the answer with its sources. Requests for work go on a list
+instead of being carried out. Without an API key it still works as a search.
+
 ### Experimental
 `modules/experimental/3d-visualization`: a Three.js and MediaPipe hand-tracking 3D company breakdown. It works, but it isn't deployed.
 
@@ -79,6 +84,7 @@ npm run dev        # http://localhost:3000
 |---|---|
 | Gemini | `GEMINI_API_KEY` |
 | Supabase | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` |
+| Assistant | `ADMIN_DASHBOARD_PASSWORD`, `ANTHROPIC_API_KEY`, and a private Vercel Blob store for the request list |
 | Resend | `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `NOTIFICATION_EMAIL` |
 | Site | `NEXT_PUBLIC_SITE_URL` |
 
